@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VOMMI: Collecting and Leveraging Portable Demonstrations for Mobile Manipulation</title>
+    <meta name="description" content="Project page for VOMMI, a low-cost RGB demonstration and learning interface for mobile manipulation.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="citation_title" content="VOMMI: Collecting and Leveraging Portable Demonstrations for Mobile Manipulation">
+    <meta name="citation_author" content="Yutian Zhang">
+    <meta name="citation_author" content="Xingrui Xiong">
+    <meta name="citation_author" content="Siyuan Ma">
+    <meta name="citation_author" content="Yang Li">
+    <meta name="citation_author" content="Jiawen Wen">
+    <meta name="citation_author" content="Jiaqi Zhai">
+    <meta name="citation_author" content="Liwen Yang">
+    <meta name="citation_author" content="Ce Hao">
+    <meta name="citation_author" content="Yangkun Zhu">
+    <meta name="citation_author" content="Yifan Zhu">
+    <meta name="citation_author" content="Xiaowen CHU">
+    <meta name="citation_author" content="Dong Wei">
+    <meta name="citation_author" content="Qiaojun Yu">
+    <meta name="citation_author" content="Dibo Hou">
+    <script>
+      try {
+        if (localStorage.getItem("vommi-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (error) { /* Storage may be unavailable. */ }
+    </script>
+    <link rel="stylesheet" href="assets/style.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": "VOMMI: Collecting and Leveraging Portable Demonstrations for Mobile Manipulation",
+        "description": "A portable RGB demonstration collection and learning framework for mobile manipulation.",
+        "isAccessibleForFree": true,
+        "author": [
+          {"@type": "Person", "name": "Yutian Zhang"},
+          {"@type": "Person", "name": "Xingrui Xiong"},
+          {"@type": "Person", "name": "Siyuan Ma"},
+          {"@type": "Person", "name": "Yang Li"},
+          {"@type": "Person", "name": "Jiawen Wen"},
+          {"@type": "Person", "name": "Jiaqi Zhai"},
+          {"@type": "Person", "name": "Liwen Yang"},
+          {"@type": "Person", "name": "Ce Hao"},
+          {"@type": "Person", "name": "Yangkun Zhu"},
+          {"@type": "Person", "name": "Yifan Zhu"},
+          {"@type": "Person", "name": "Xiaowen CHU"},
+          {"@type": "Person", "name": "Haozhen Chi"},
+          {"@type": "Person", "name": "Dong Wei"},
+          {"@type": "Person", "name": "Qiaojun Yu"},
+          {"@type": "Person", "name": "Dibo Hou"}
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <nav class="topbar" aria-label="Site navigation">
+      <div class="topbar-inner">
+        <a class="brand" href="#top">VOMMI<span>.</span></a>
+        <div class="nav-links" aria-label="Paper resources">
+          <a href="assets/vommi-paper.pdf" target="_blank" rel="noopener">Paper</a>
+          <a href="assets/vommi-project-video.mp4" target="_blank" rel="noopener">Video</a>
+          <span class="nav-soon" aria-disabled="true">Code <small>soon</small></span>
+          <span class="nav-soon" aria-disabled="true">Dataset <small>soon</small></span>
+        </div>
+        <div class="nav-actions">
+          <a class="nav-paper" href="assets/vommi-project-video.mp4" target="_blank" rel="noopener">Video <span aria-hidden="true">↗</span></a>
+          <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">◐</button>
+        </div>
+      </div>
+    </nav>
+    <nav class="side-menu" id="side-menu" aria-label="Sections" hidden>
+      <a class="side-menu-head" href="#top">Home</a>
+      <ul>
+        <li><a href="#overview"><b>01</b><span>Overview</span></a></li>
+        <li><a href="#collection"><b>02</b><span>Data collection</span></a></li>
+        <li><a href="#reconstruction"><b>03</b><span>Reconstruction</span></a></li>
+        <li><a href="#method"><b>04</b><span>Training interface</span></a></li>
+        <li><a href="#real-world"><b>05</b><span>Evaluation</span></a></li>
+        <li><a href="#ablation"><b>06</b><span>Ablation</span></a></li>
+      </ul>
+      <a class="side-menu-cite" href="#bibtex"><span aria-hidden="true">▱</span><span>Cite</span></a>
+    </nav>
+    <header class="hero" id="top">
+      <div class="hero-inner">
+        <p class="eyebrow">VOMMI · Project Page</p>
+        <h1><span class="title-mark">VOMMI</span><span class="title-line">Collecting and Leveraging Portable Demonstrations for Mobile Manipulation</span></h1>
+        <p class="hero-subtitle">A low-cost, visual-odometry-conditioned interface that turns portable RGB demonstrations into trainable whole-body mobile-manipulation policies.</p>
+        <div class="title-people">
+          <div class="title-tier" role="list" aria-label="Project leads">
+            <span class="tier-label">Project leads</span>
+            <span class="au" role="listitem">Yutian Zhang<sup>1,2,*</sup></span>
+            <span class="au" role="listitem">Xingrui Xiong<sup>3,*</sup></span>
+            <span class="au" role="listitem">Siyuan Ma<sup>2,4,*</sup></span>
+          </div>
+          <div class="title-tier wide" role="list" aria-label="Contributors">
+            <span class="tier-label">Contributors</span>
+            <span class="au" role="listitem">Yang Li<sup>7</sup></span>
+            <span class="au" role="listitem">Jiawen Wen<sup>6</sup></span>
+            <span class="au" role="listitem">Jiaqi Zhai<sup>2</sup></span>
+            <span class="au" role="listitem">Liwen Yang<sup>1,2</sup></span>
+            <span class="au" role="listitem">Yangkun Zhu<sup>7</sup></span>
+            <span class="au" role="listitem">Yifan Zhu<sup>7</sup></span>
+          </div>
+          <div class="title-tier wide" role="list" aria-label="Advisors">
+            <span class="tier-label">Advisors</span>
+            <span class="au" role="listitem">Ce Hao<sup>5</sup></span>
+            <span class="au" role="listitem">Haozhen Chi<sup>1</sup></span>
+            <span class="au" role="listitem">Xiaowen CHU<sup>6</sup></span>
+            <span class="au" role="listitem">Dong Wei<sup>2,&dagger;</sup></span>
+            <span class="au" role="listitem">Qiaojun Yu<sup>7,&dagger;</sup></span>
+            <span class="au" role="listitem">Dibo Hou<sup>1,&dagger;</sup></span>
+          </div>
+        </div>
+        <p class="title-notes"><sup>*</sup>Equal contribution <span aria-hidden="true">·</span> <sup>&dagger;</sup>Corresponding author</p>
+        <div class="title-orgs" aria-label="Organizations">
+          <span class="org"><sup>1</sup><img src="assets/logos/zju.webp" alt="Zhejiang University"></span>
+          <span class="org org-deep"><sup>2</sup><img src="assets/logos/deep-robotics.webp" alt="DeepRobotics"></span>
+          <span class="org"><sup>3</sup><img src="assets/logos/yale.png" alt="Yale University"></span>
+          <span class="org"><sup>4</sup><img src="assets/logos/tsinghua.svg" alt="Tsinghua University"></span>
+          <span class="org"><sup>5</sup><img src="assets/logos/zgca.webp" alt="Zhongguancun Academy"></span>
+          <span class="org"><sup>6</sup><img src="assets/logos/hkust-gz.png" alt="Hong Kong University of Science and Technology (Guangzhou) (HKUST(GZ))"></span>
+          <span class="org"><sup>7</sup><img src="assets/logos/shlab.webp" alt="Shanghai Artificial Intelligence Laboratory"></span>
+        </div>
+        <div class="hero-highlights" aria-label="Method highlights">
+          <span>RGB-only portable capture</span>
+          <span>R2-VO trajectory reconstruction</span>
+          <span>VO-conditioned VLA post-training</span>
+        </div>
+
+        <nav class="resource-bar" aria-label="Resources">
+          <a class="resource-button paper" href="assets/vommi-paper.pdf" target="_blank" rel="noopener">Paper PDF</a>
+          <a class="resource-button video" href="assets/vommi-project-video.mp4" target="_blank" rel="noopener">Video</a>
+          <span class="resource-button disabled" aria-disabled="true">Code coming soon</span>
+          <span class="resource-button disabled" aria-disabled="true">Dataset coming soon</span>
+          <a class="resource-button bib" href="#bibtex">BibTeX</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section demo-section" id="overview" aria-labelledby="demo-title">
+        <div class="section-index">01 <span>Overview</span></div>
+        <div class="section-heading">
+          <p class="kicker">Overview</p>
+          <h2 id="demo-title">Portable demonstrations, from RGB to action</h2>
+        </div>
+        <div class="demo-frame">
+          <video class="demo-video" controls playsinline preload="none" poster="assets/video-poster.jpg" data-lazy-video>
+            <source data-src="assets/vommi-project-video.mp4" type="video/mp4">
+            Your browser does not support the video tag. <a href="assets/vommi-project-video.mp4">Download the video</a>.
+          </video>
+        </div>
+        <p class="caption">Project video with English subtitles. VOMMI uses a chest-mounted body view and a handheld gripper view to collect navigation and local interaction context without requiring an IMU as a deployment input.</p>
+      </section>
+
+      <section class="section narrow overview-summary" id="overview-summary" aria-labelledby="abstract-title">
+        <span id="abstract" class="anchor-target" aria-hidden="true"></span>
+        <p class="kicker">Why VOMMI</p>
+        <h2 id="abstract-title">A practical bridge from portable RGB data to mobile manipulation</h2>
+        <p>Portable mobile-manipulation demonstrations can help alleviate data scarcity for embodied intelligence, but obtaining reliable, low-cost, and robot-free motion supervision from RGB observations remains challenging. Existing approaches often rely on teleoperation or specialized devices equipped with additional sensing hardware, while directly using estimated visual odometry trajectories can introduce inconsistencies due to accumulated drift and imperfect motion supervision.</p>
+        <p>We present the Visual-Odometry-Conditioned Mobile Manipulation Interface (VOMMI), a portable demonstration collection and learning framework that connects portable RGB demonstrations to vision-language-action (VLA) post-training through offline trajectory reconstruction and online visual-motion conditioning. VOMMI synchronizes body and hand views without requiring human-robot kinematic correspondence calibration. R2-VO refines offline demonstration trajectories using sparse geometric anchors and produces causal local-motion tokens over multiple prediction horizons for online policy conditioning. An action-group residual adapter incorporates these tokens only into the base branch.</p>
+        <div class="stat-grid" aria-label="Key paper results">
+          <div class="stat"><strong>$100-200</strong><span>estimated VOMMI hardware cost</span></div>
+          <div class="stat"><strong>24.6%</strong><span>mean absolute trajectory-error reduction</span></div>
+          <div class="stat"><strong>18.2%</strong><span>lower base-velocity error vs. robot demonstrations</span></div>
+          <div class="stat"><strong>+8.3 pp</strong><span>mean success gain over OpenPI 0.5</span></div>
+        </div>
+      </section>
+
+      <section class="section split-section motivation-section" id="collection" aria-labelledby="motivation-title">
+        <div class="section-index">02 <span>Data collection</span></div>
+        <figure class="figure-card">
+          <img src="assets/motivation.png" width="1750" height="974" loading="lazy" alt="Motivation comparison showing portable RGB capture, prior interfaces, and the VOMMI mobile-manipulation policy interface.">
+          <figcaption>VOMMI builds on portable manipulation interfaces with a low-cost RGB-based perception system.</figcaption>
+        </figure>
+        <div class="section-copy">
+          <p class="kicker">Portable data collection</p>
+          <h2 id="motivation-title">Make mobile-manipulation data collection accessible</h2>
+          <p>Mobile manipulation combines long-horizon locomotion with precise end-effector interaction, but conventional demonstrations often depend on teleoperation or specialized devices. VOMMI asks whether a pair of inexpensive RGB views can provide useful motion supervision without target-robot access, metric pose inputs, or human-robot kinematic calibration.</p>
+          <p>The design separates privileged collection-time references from deployment-time inputs: references supervise offline reconstruction and evaluation, while the learned policy receives visual observations and robot proprioception.</p>
+        </div>
+      </section>
+
+      <section class="section split-section collection-details" id="collection-details" aria-labelledby="collection-title">
+        <div class="section-copy">
+          <p class="kicker">Collection interface</p>
+          <h2 id="collection-title">Two RGB views, no target robot required</h2>
+          <p>VOMMI records complementary body and hand streams: a chest-mounted fisheye camera captures scene context and locomotion, while a second fisheye RGB camera on the UMI-style gripper captures local object interaction. The streams are timestamped and resampled at 15 Hz after validity checks.</p>
+          <p>Collection-time tracking references are used only for offline R2-VO supervision and evaluation. At deployment, the policy uses RGB observations, camera intrinsics, timestamps, and robot proprioception rather than metric pose or IMU measurements.</p>
+          <div class="callout"><strong>Low-cost by design.</strong> The paper estimates the VOMMI hardware at $100-200, compared with $350-1,200 for representative portable alternatives.</div>
+        </div>
+        <figure class="figure-card">
+          <img src="assets/data-pipeline.png" width="1750" height="675" loading="lazy" alt="VOMMI portable data pipeline from body and hand RGB views through motion compensation and VO to a VLA framework.">
+          <figcaption>Portable data collection interface and training/inference flow.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="reconstruction" aria-labelledby="reconstruction-title">
+        <div class="section-index">03 <span>Trajectory reconstruction</span></div>
+        <p class="kicker">Trajectory reconstruction</p>
+        <h2 id="reconstruction-title">Offline refinement reduces accumulated drift</h2>
+        <div class="results-layout">
+          <figure class="figure-card">
+            <img src="assets/reconstruction.png" width="1750" height="1048" loading="lazy" alt="Body and hand camera trajectory reconstruction comparison on a held-out episode.">
+            <figcaption>Held-out episode reconstruction. Body uses planar SE(2); hand uses TCP-relative SE(3).</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table>
+              <caption>Local and accumulated motion errors on VOMMI trajectories. Lower is better.</caption>
+              <thead><tr><th>Method</th><th>Body XY ATE (cm)</th><th>Body XY End (cm)</th><th>Hand 3D ATE (cm)</th><th>Hand 3D End (cm)</th></tr></thead>
+              <tbody>
+                <tr class="ours"><th>Ours (online)</th><td>15.65</td><td>19.29</td><td>71.82</td><td>60.42</td></tr>
+                <tr class="ours"><th>Ours (offline)</th><td>5.97</td><td>5.33</td><td>50.47</td><td>56.68</td></tr>
+                <tr><th>DPVO</th><td>28.09</td><td>27.86</td><td>220.28</td><td>219.21</td></tr>
+                <tr><th>DROID-SLAM</th><td>83.86</td><td>62.67</td><td>124.54</td><td>109.75</td></tr>
+                <tr><th>DROID-W</th><td>8.54</td><td>8.02</td><td>126.12</td><td>138.17</td></tr>
+                <tr><th>VGGT-SLAM 2.0</th><td>6.88</td><td>9.95</td><td>95.41</td><td>83.90</td></tr>
+                <tr><th>CUT3R</th><td>23.91</td><td>25.01</td><td>83.35</td><td>103.57</td></tr>
+                <tr><th>MASt3R-SLAM</th><td>66.03</td><td>57.43</td><td>78.88</td><td>84.80</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="result-note">The paper reports a 24.6% average reduction in absolute Body/Hand trajectory error versus the best evaluated baseline for each stream.</p>
+      </section>
+
+      <section class="section" id="method" aria-labelledby="method-title">
+        <div class="section-index">04 <span>Training interface</span></div>
+        <p class="kicker">VO-conditioned training interface</p>
+        <h2 id="method-title">R2-VO connects offline refinement to online policy conditioning</h2>
+        <p class="section-lead">VOMMI converts portable RGB demonstrations into a unified whole-body policy through a shared local action representation. R2-VO has two complementary roles: it refines demonstration trajectories offline using sparse geometric anchors, and it estimates causal local body motion online for visual-motion conditioning.</p>
+        <figure class="figure-wide">
+          <img src="assets/method-overview.png" width="3580" height="1694" loading="lazy" alt="VOMMI framework with dual-mode RGB ego-motion and a VO-conditioned OpenPI 0.5 action expert.">
+          <figcaption>VOMMI overview. The online branch produces multi-horizon local-motion tokens; the offline branch produces anchor-corrected relative-action labels. Motion conditioning is connected to the base-action residual adapter.</figcaption>
+        </figure>
+        <div class="method-grid">
+          <article class="method-card"><span class="number">01</span><h3>Offline reconstruction</h3><p>Complete RGB sequences and sparse geometric anchors are used to refine body and hand trajectories before policy training.</p></article>
+          <article class="method-card"><span class="number">02</span><h3>Online local motion</h3><p>A causal estimator summarizes recent RGB motion at multiple horizons as a compact local token, avoiding a claim of global localization.</p></article>
+          <article class="method-card"><span class="number">03</span><h3>Action-group adapter</h3><p>The motion token conditions the base branch while the manipulation residual remains independent of body motion.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="real-world" aria-labelledby="real-world-title">
+        <div class="section-index">05 <span>Real-world evaluation</span></div>
+        <p class="kicker">Real-world evaluation</p>
+        <h2 id="real-world-title">Portable demonstrations transfer to a mobile manipulator</h2>
+        <figure class="figure-wide figure-portrait">
+          <img src="assets/real-world.jpg" width="1750" height="1901" loading="lazy" alt="Qualitative M20S rollouts across barrier-fruit, room-bottle, and cabinet-box tasks, including representative failures.">
+          <figcaption>Representative DeepRobotics M20S rollouts over three long-horizon mobile-manipulation tasks.</figcaption>
+        </figure>
+        <div class="results-grid">
+          <div class="table-wrap">
+            <table>
+              <caption>Complete-task success rate (%) over 20 trials per task.</caption>
+              <thead><tr><th>Method</th><th>Barriers-fruit</th><th>Room-bottle</th><th>Cabinet-box</th></tr></thead>
+              <tbody>
+                <tr><th>OpenPI 0.5</th><td>35</td><td>50</td><td>65</td></tr>
+                <tr><th>GR00T N1.6</th><td>20</td><td>25</td><td>10</td></tr>
+                <tr><th>X-VLA</th><td>25</td><td>35</td><td>30</td></tr>
+                <tr class="ours"><th>VOMMI (ours)</th><td>65</td><td>60</td><td>50</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption>Open-loop action prediction errors.</caption>
+              <thead><tr><th>Policy</th><th>Base MAE<br>(m/s)</th><th>Yaw MAE<br>(rad/s)</th><th>EE trans.<br>mean (cm)</th><th>EE rot.<br>mean (deg)</th><th>EE trans.<br>max (cm)</th></tr></thead>
+              <tbody>
+                <tr><th>M20-trained</th><td>0.044</td><td>0.107</td><td>0.155</td><td>0.372</td><td>4.32</td></tr>
+                <tr class="ours"><th>VOMMI-R</th><td>0.036</td><td>0.104</td><td>0.170</td><td>0.453</td><td>4.55</td></tr>
+                <tr><th>VOMMI-A</th><td>0.079</td><td>0.204</td><td>0.569</td><td>1.091</td><td>13.96</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="result-note">VOMMI reaches 58.3% mean success versus 50.0% for OpenPI 0.5, an 8.3 percentage-point gain. VOMMI-R reduces base MAE from 0.044 to 0.036 m/s, an 18.2% reduction relative to M20-trained.</p>
+      </section>
+
+      <section class="section split-section ablation-section" id="ablation" aria-labelledby="ablation-title">
+        <div class="section-index">06 <span>Ablation</span></div>
+        <div class="section-copy">
+          <p class="kicker">Ablation study</p>
+          <h2 id="ablation-title">The residual interface keeps motion conditioning targeted</h2>
+          <p>We compare a parent policy without VO, a base-only VO residual, all-action VO residuals, and the VOMMI design. The VOMMI configuration combines a base residual driven by VO with a manipulation residual driven only by the action hidden state.</p>
+          <p class="result-note">Reported values are flow loss (x10<sup>-2</sup>); lower is better.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Residual ablation: flow loss (x10<sup>-2</sup>).</caption>
+            <thead><tr><th>Variant</th><th>Residual target</th><th>Overall</th><th>Navigation</th><th>Portable manipulation</th></tr></thead>
+            <tbody>
+              <tr><th>Parent</th><td>None</td><td>3.86 +/- 0.06</td><td>3.82 +/- 0.06</td><td>3.99 +/- 0.19</td></tr>
+              <tr><th>Base-VO</th><td>Base (VO)</td><td>3.91 +/- 0.03</td><td>3.90 +/- 0.07</td><td>3.95 +/- 0.16</td></tr>
+              <tr><th>All-Action-VO</th><td>All actions (VO)</td><td>3.83 +/- 0.05</td><td>3.82 +/- 0.11</td><td>3.88 +/- 0.22</td></tr>
+              <tr class="ours"><th>VOMMI</th><td>Base (VO) + manipulation</td><td>3.79 +/- 0.02</td><td>3.76 +/- 0.07</td><td>3.89 +/- 0.20</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section narrow" aria-labelledby="openloop-title">
+        <div class="section-index">07 <span>Policy dynamics</span></div>
+        <p class="kicker">Qualitative policy dynamics</p>
+        <h2 id="openloop-title">Local-motion conditioning changes the response</h2>
+        <figure class="figure-card">
+          <img src="assets/openloop.png" width="1750" height="1147" loading="lazy" alt="Open-loop comparison of global observations and first-step base actions, with a residual VO turn highlighted.">
+          <figcaption>Open-loop comparison using global observations and first-step base actions. The paper highlights the residual VO turn at t = 3.73 s.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section narrow bibtex-section" id="bibtex" aria-labelledby="bibtex-title">
+        <p class="kicker">Citation</p>
+        <h2 id="bibtex-title">BibTeX</h2>
+        <div class="bibtex-toolbar"><button type="button" id="copy-bibtex">Copy BibTeX</button><span id="copy-status" role="status" aria-live="polite"></span></div>
+        <pre id="bibtex-code"><code>@misc{vommi,
+  title     = {VOMMI: Collecting and Leveraging Portable Demonstrations for Mobile Manipulation},
+  author    = {Zhang, Yutian and Xiong, Xingrui and Ma, Siyuan and Li, Yang and Wen, Jiawen and Zhai, Jiaqi and Yang, Liwen and Hao, Ce and Chi, Haozhen and Zhu, Yangkun and Zhu, Yifan and Chu, Xiaowen and Wei, Dong and Yu, Qiaojun and Hou, Dibo}
+}</code></pre>
+      </section>
+    </main>
+
+    <footer class="footer"><p>VOMMI project page · paper source: <a href="assets/vommi-paper.pdf">main.pdf</a></p></footer>
+    <script src="assets/script.js"></script>
+  </body>
+</html>
