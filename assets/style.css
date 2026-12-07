@@ -130,12 +130,19 @@ p { margin: 0 0 16px; }
 .title-tier.wide { gap: 4px 13px; }
 .tier-label { margin-right: 3px; color: var(--gold); font-size: .72rem; font-weight: 850; letter-spacing: .04em; text-transform: uppercase; }
 .au { white-space: nowrap; }
+.au a { color: var(--teal); text-decoration: underline; text-underline-offset: .18em; }
+.au a:hover { color: var(--ink); }
 .au sup, .title-notes sup, .org sup { color: var(--gold); font-size: .68em; font-weight: 850; }
 .title-notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; margin: 12px 0 17px; color: #8fa5a4; font-size: .76rem; }
 .title-orgs { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 15px; max-width: 1140px; margin: 0 auto 21px; }
-.org { display: inline-flex; align-items: center; gap: 5px; min-height: 38px; }
-.org img { width: auto; max-width: 144px; height: 30px; border-radius: 5px; padding: 3px 6px; background: rgba(247, 250, 248, .94); object-fit: contain; }
-.org-deep img { background: #15253b; }
+.org { display: inline-flex; align-items: center; gap: 5px; min-height: 38px; border-radius: 6px; }
+.org:hover { text-decoration: none; }
+.org:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.org img { width: auto; max-width: 144px; height: 30px; border-radius: 5px; padding: 3px 6px; background: rgba(247, 250, 248, .94); object-fit: contain; transition: transform .18s ease; }
+.org:focus-visible img { transform: translateY(-2px) scale(1.1); }
+@media (hover: hover) {
+  .org:hover img { transform: translateY(-2px) scale(1.1); }
+}
 .org sup { align-self: flex-start; padding-top: 2px; }
 .resource-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .resource-button { display: inline-flex; align-items: center; justify-content: center; min-height: 39px; border: 1px solid #355157; border-radius: 999px; padding: 8px 16px; background: rgba(12, 24, 29, .88); color: var(--ink); font-size: .84rem; font-weight: 800; box-shadow: none; }
@@ -253,4 +260,6 @@ pre { overflow-x: auto; margin: 0; border: 1px solid var(--line); border-radius:
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .resource-button:hover { transform: none; }
+  .org img { transition: none; }
+  .org:hover img, .org:focus-visible img { transform: none; }
 }
