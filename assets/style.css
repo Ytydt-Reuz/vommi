@@ -135,10 +135,10 @@ p { margin: 0 0 16px; }
 .au sup, .title-notes sup, .org sup { color: var(--gold); font-size: .68em; font-weight: 850; }
 .title-notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; margin: 12px 0 17px; color: #8fa5a4; font-size: .76rem; }
 .title-orgs { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 15px; max-width: 1140px; margin: 0 auto 21px; }
-.org { display: inline-flex; align-items: center; gap: 5px; min-height: 38px; border-radius: 6px; }
+.org { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; border-radius: 6px; }
 .org:hover { text-decoration: none; }
 .org:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
-.org img { width: auto; max-width: 144px; height: 30px; border-radius: 5px; padding: 3px 6px; background: rgba(247, 250, 248, .94); object-fit: contain; transition: transform .18s ease; }
+.org img { width: auto; max-width: 168px; height: 36px; border-radius: 5px; padding: 3px 6px; background: rgba(247, 250, 248, .94); object-fit: contain; transition: transform .18s ease; }
 .org:focus-visible img { transform: translateY(-2px) scale(1.1); }
 @media (hover: hover) {
   .org:hover img { transform: translateY(-2px) scale(1.1); }
@@ -244,9 +244,9 @@ pre { overflow-x: auto; margin: 0; border: 1px solid var(--line); border-radius:
   .title-mark { font-size: .34em; }
   .title-tier { gap: 4px 9px; font-size: .8rem; }
   .tier-label { width: 100%; margin: 0 0 1px; }
-  .title-orgs { gap: 8px 10px; margin-bottom: 17px; }
-  .org { min-height: 32px; }
-  .org img { max-width: 98px; height: 25px; padding: 2px 4px; }
+  .title-orgs { gap: 8px 9px; margin-bottom: 17px; }
+  .org { min-height: 37px; }
+  .org img { max-width: clamp(98px, 28vw, 108px); height: 30px; padding: 2px 4px; }
   .side-menu { display: none; }
   .section { padding: 54px 0; }
   .demo-section { padding-top: 40px; }
